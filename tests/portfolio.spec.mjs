@@ -272,7 +272,7 @@ async function captureReferenceScreenshot(
 const URL_PUBLICADA = "https://daniel-saezv.github.io/portfolio/";
 
 async function assertDatosParaCompartir(browser, baseUrl) {
-  const page = await browser.newPage();
+  const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   const head = await page.evaluate(() => {
     const meta = (selector) =>
