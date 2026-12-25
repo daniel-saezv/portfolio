@@ -1,0 +1,4 @@
+scripts:
+  setup: |
+    git -c alias.preparar="!bash scripts/setup" preparar
+setupAgentStartupPolicy: wait-for-setup
