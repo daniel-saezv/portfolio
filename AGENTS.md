@@ -65,26 +65,25 @@ Página estática de portfolio (HTML, CSS y JS vanilla) desplegada en GitHub Pag
 
 ### Stack y estructura
 
-- **Sitio publicado:** `index.html`, `styles.css`, `script.js` (sin build ni dependencias en runtime).
-- **CI:** `.github/workflows/deploy.yml` copia solo esos tres archivos a `_site` y despliega con GitHub Actions.
-- **Pruebas locales:** `tests/portfolio.spec.mjs`, `tests/motion.spec.mjs` y `tests/motion-render.spec.mjs` (Playwright; no se publican).
+- **Sitio publicado:** `site/`, sin build ni dependencias en runtime. `main.js` decide la sección activa, `brote.js` mueve la mascota y `styles.css` lleva el resto de animaciones.
+- **CSP:** `site/index.html` prohíbe scripts y estilos en línea y recursos de terceros. No uses atributos `style`.
+- **CI:** `.github/workflows/deploy.yml` publica `site/` tal cual.
+- **Pruebas:** `tests/portfolio.spec.mjs` (Playwright y axe) en escritorio y móvil.
+- **`design/`:** especificación y capturas de la versión 1. No describen el sitio actual.
 
 ### Comandos verificados
 
 ```bash
-# Servir en local (cualquier servidor estático estático sobre la raíz del repo)
-python3 -m http.server 8080
-
-# Pruebas headless (criterios §11.10, capturas en /opt/cursor/artifacts)
 bash scripts/setup
+npm start
 npm test
 ```
 
-No hay paso de build del sitio.
+`npm start` sirve el sitio en http://localhost:8080. `npm test` arranca su propio servidor y deja las capturas en `artifacts/`.
 
 ### CI/CD
 
-- Workflow `Desplegar en GitHub Pages` en cada push a `main` o manual (`workflow_dispatch`): job `build` (artefacto `_site`) y job `deploy` (entorno `github-pages`).
+- Workflow `Desplegar en GitHub Pages` en cada push a `main` o manual (`workflow_dispatch`): job `build` (artefacto `site/`) y job `deploy` (entorno `github-pages`).
 - Requiere GitHub Pages habilitado con origen **GitHub Actions**.
 - El proyecto se despliega en GitHub Pages (URL del entorno `github-pages` tras el primer despliegue exitoso).
 

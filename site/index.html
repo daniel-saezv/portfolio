@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daniel Saez · Portfolio</title>
+    <meta
+      name="description"
+      content="Daniel Saez: backend en .NET, front-end en Angular, arquitectura técnica y producto."
+    />
+    <link rel="canonical" href="https://daniel-saezv.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://daniel-saezv.github.io/portfolio/" />
+    <meta property="og:title" content="Daniel Saez · Portfolio" />
+    <meta
+      property="og:description"
+      content="Daniel Saez: backend en .NET, front-end en Angular, arquitectura técnica y producto."
+    />
+    <meta property="og:image" content="https://daniel-saezv.github.io/portfolio/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Daniel Saez sobre un valle selvático al amanecer, con la mascota Brote posada en el nombre"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b2a22" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fuentes/nunito.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="modulepreload" href="brote.js" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="barra">
+      <nav class="barra__interior" aria-label="Secciones">
+        <span class="barra__nombre">Daniel Saez</span>
+        <ul class="barra__lista">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#enlaces">Enlaces</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <section class="valle" id="sobre-mi" aria-label="Sobre mí">
+        <div class="paisaje" aria-hidden="true">
+          <div class="horizonte">
+            <div class="sol"></div>
+            <img class="capa capa--lejana" src="arte/sierra-lejana.svg" alt="" width="1600" height="600" />
+            <img class="capa capa--media" src="arte/sierra-media.svg" alt="" width="1600" height="600" />
+            <img class="capa capa--selva" src="arte/selva.svg" alt="" width="1600" height="400" />
+            <div class="laguna">
+              <svg class="destellos" viewBox="0 0 400 160" fill="none">
+                <path d="M150 14H250" />
+                <path d="M120 38H215M232 38H262" />
+                <path d="M168 62H300" />
+                <path d="M96 88H190M210 88H270" />
+                <path d="M150 116H330" />
+                <path d="M70 144H170M200 144H290" />
+              </svg>
+            </div>
+          </div>
+          <img class="fronda fronda--sombra" src="arte/fronda-sombra.svg" alt="" width="720" height="600" />
+          <img class="fronda fronda--luz" src="arte/fronda.svg" alt="" width="720" height="600" />
+          <img class="fronda fronda--baja" src="arte/fronda-sombra.svg" alt="" width="720" height="600" />
+          <div class="polen"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="contenedor valle__texto">
+          <h1 data-percha>Daniel Saez</h1>
+          <p class="valle__entrada">
+            Soy una persona muy curiosa e inquieta: me gusta entender cómo funcionan las cosas por
+            dentro y no me quedo quieto hasta conseguirlo.
+          </p>
+          <p>Cuando me marco un objetivo, siempre encuentro la forma de llegar a él.</p>
+        </div>
+      </section>
+
+      <section class="habilidades" id="habilidades" aria-labelledby="t-habilidades">
+        <div class="contenedor">
+          <div class="habilidades__cabecera">
+            <h2 id="t-habilidades" data-percha>Habilidades</h2>
+            <div class="rasgo">
+              <p class="rasgo__etiqueta">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 3 19 12.5 29 13 21 19 24 29 16 23 8 29 11 19 3 13 13 12.5Z" />
+                </svg>
+                Rasgo principal
+              </p>
+              <p class="rasgo__texto">
+                Preparación y organización de desarrollos y releases en un equipo de producto.
+              </p>
+            </div>
+          </div>
+          <ol class="piedras" role="list" aria-label="Habilidades por orden de peso">
+            <li class="piedra piedra--principal">
+              <span>Backend en .NET</span>
+              <span class="piedra__etiqueta">Principal</span>
+            </li>
+            <li class="piedra"><span>Front-end en Angular</span></li>
+            <li class="piedra"><span>Diseño de arquitecturas técnicas</span></li>
+            <li class="piedra"><span>Participación en decisiones de producto</span></li>
+          </ol>
+        </div>
+        <img class="orilla" src="arte/selva.svg" alt="" width="1600" height="400" loading="lazy" />
+      </section>
+
+      <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
+        <div class="contenedor">
+          <h2 id="t-proyectos" data-percha>Proyectos</h2>
+          <article class="proyecto" aria-labelledby="t-proyecto-plantilla">
+            <div class="proyecto__info">
+              <h3 id="t-proyecto-plantilla">ai-agents-template</h3>
+              <p class="proyecto__tipo">Plantilla de GitHub</p>
+              <p>
+                Una plantilla reutilizable para trabajar con agentes en la nube en Cursor y GitHub
+                Copilot.
+              </p>
+              <p>
+                Da a los agentes las instrucciones y las herramientas para configurar por su cuenta
+                el entorno de desarrollo de un proyecto desde cero.
+              </p>
+              <a
+                class="hoja"
+                href="https://github.com/daniel-saezv/ai-agents-template"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Ver en GitHub<span class="solo-lectores">: ai-agents-template (se abre en una pestaña nueva)</span></span>
+                <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </div>
+            <div class="proceso">
+              <h4 id="t-esquema">Cómo funciona</h4>
+              <ol class="tallo" role="list" aria-labelledby="t-esquema">
+                <li class="brotadura">
+                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C38 30 38 70 20 100" /></svg>
+                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C17 8 18 14 12 20 6 14 7 8 12 4ZM12 9V17" /></svg>
+                  <h5>Plantilla</h5>
+                  <p>Creas tu repositorio a partir de la plantilla.</p>
+                </li>
+                <li class="brotadura">
+                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C2 30 2 70 20 100" /></svg>
+                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5H14.5L18.5 7.5V20.5H6ZM9 11H15.5M9 14H15.5M9 17H13" /></svg>
+                  <h5>Reglas comunes</h5>
+                  <p>Un único archivo de reglas para los agentes.</p>
+                </li>
+                <li class="brotadura">
+                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C38 30 38 70 20 100" /></svg>
+                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="15.5" rx="4.5" ry="3.5" /><ellipse cx="17" cy="16" rx="3.8" ry="3" /><ellipse cx="12.5" cy="8.5" rx="3.8" ry="3" /></svg>
+                  <h5>Skills</h5>
+                  <p>Instrucciones reutilizables para las tareas habituales.</p>
+                </li>
+                <li class="brotadura">
+                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C2 30 2 70 20 100" /></svg>
+                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 13C8 13 5 10 5 6 9 6 12 9 12 13ZM12 11C15 11 19 9 19 4.5 15 4.5 12 7 12 11Z" /></svg>
+                  <h5>Configuración autónoma</h5>
+                  <p>Un agente explora el proyecto y prepara su entorno desde cero.</p>
+                </li>
+                <li class="brotadura brotadura--flor">
+                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5 10.5 16.5 17.5 8.5" /></svg>
+                  <h5>Entorno listo</h5>
+                  <p>
+                    Cursor y GitHub Copilot arrancan con el entorno preparado, y CI revisa las
+                    skills en cada pull request.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="enlaces" id="enlaces" aria-labelledby="t-enlaces">
+        <div class="contenedor">
+          <h2 id="t-enlaces" data-percha>Enlaces</h2>
+          <p class="enlaces__intro">Dónde encontrarme.</p>
+          <ul class="enlaces__lista" role="list">
+            <li>
+              <a
+                class="hoja hoja--grande hoja--llena"
+                href="https://www.linkedin.com/in/daniel-saez-vilarrubia-667737206/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>LinkedIn<span class="solo-lectores"> (se abre en una pestaña nueva)</span></span>
+                <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="hoja hoja--grande"
+                href="https://github.com/daniel-saezv"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span></span>
+                <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <img class="pie__sierra" src="arte/sierra-media.svg" alt="" width="1600" height="600" loading="lazy" />
+      <img class="pie__selva" src="arte/selva.svg" alt="" width="1600" height="400" loading="lazy" />
+      <p>© <span id="anio">2026</span> Daniel Saez</p>
+    </footer>
+
+    <div class="brote" id="brote" aria-hidden="true" hidden>
+      <svg viewBox="0 0 64 64">
+        <defs>
+          <radialGradient id="barriga" cy=".45" r=".6">
+            <stop stop-color="#fff" stop-opacity=".55" />
+            <stop offset=".55" stop-color="#a8f0e6" />
+            <stop offset="1" stop-color="#a8f0e6" stop-opacity=".85" />
+          </radialGradient>
+        </defs>
+        <g class="brote__hoja brote__hoja--izq">
+          <path fill="#3fa36b" d="M32 20C27 18 19 15 16 7 24 6 30 11 32 20Z" />
+          <path class="brote__nervio" d="M32 20C27 15 22 11 18 8.5" />
+        </g>
+        <g class="brote__hoja brote__hoja--der">
+          <path fill="#3fa36b" d="M32 20C35 17 41 12 49 12 46 19 39 21 32 20Z" />
+          <path class="brote__nervio" d="M32 20C37 17 42 14 47 13" />
+        </g>
+        <path fill="#8fd694" d="M32 19C46 19 54 29 54 40 54 52 44 60 32 60 20 60 10 52 10 40 10 29 18 19 32 19Z" />
+        <path class="brote__brillo" d="M17 33C19 26 24 22 30 21.5" />
+        <ellipse cx="32" cy="50" rx="10.5" ry="7.5" fill="url(#barriga)" />
+        <g class="brote__ojos">
+          <g fill="#0b2a22"><ellipse cx="24.5" cy="36" rx="4" ry="4.8" /><ellipse cx="39.5" cy="36" rx="4" ry="4.8" /></g>
+          <g class="brote__pupilas" fill="#fff"><circle cx="26" cy="34.2" r="1.6" /><circle cx="41" cy="34.2" r="1.6" /><circle cx="23.4" cy="38" r=".7" /><circle cx="38.4" cy="38" r=".7" /></g>
+        </g>
+        <g fill="#f2c14e" opacity=".85"><ellipse cx="18.5" cy="42.5" rx="3.2" ry="2" /><ellipse cx="45.5" cy="42.5" rx="3.2" ry="2" /></g>
+      </svg>
+    </div>
+  </body>
+</html>

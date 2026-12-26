@@ -1,22 +1,14 @@
 {
   "name": "portfolio",
-  "version": "1.0.0",
-  "description": "",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "node tests/portfolio.spec.mjs && node tests/motion-smoke.spec.mjs"
+    "start": "node tests/servidor.mjs",
+    "test": "playwright test"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/daniel-saezv/portfolio.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/daniel-saezv/portfolio/issues"
-  },
-  "homepage": "https://github.com/daniel-saezv/portfolio#readme",
   "devDependencies": {
-    "playwright": "^1.65.1"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
   }
 }
