@@ -284,6 +284,12 @@ test("la página cabe con el tamaño de letra ampliado", async ({ page }) => {
       document.documentElement.style.fontSize = `${tamano}px`;
     }, letra);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const cortados = await page.evaluate(() =>
+      [...document.querySelectorAll("#habilidades p")]
+        .filter((el) => el.scrollWidth > el.clientWidth)
+        .map((el) => el.textContent.trim()),
+    );
+    expect(cortados, `a ${width} px`).toEqual([]);
   }
 });
 

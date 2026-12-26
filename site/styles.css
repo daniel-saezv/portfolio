@@ -417,7 +417,7 @@ h1 {
 .rasgo__texto {
   max-width: 24em;
   margin-top: 0.75rem;
-  font: 800 clamp(1.5rem, 2.8vw, 2.1rem)/1.25 var(--titulo);
+  font: 800 min(11.7vw, clamp(1.5rem, 2.8vw, 2.1rem))/1.25 var(--titulo);
   letter-spacing: -0.01em;
 }
 
@@ -440,23 +440,22 @@ h1 {
   padding-bottom: 1rem;
 }
 
-.loma > img {
+.loma__silueta {
   position: absolute;
   top: 0;
   left: 0;
   width: var(--ancho);
-  max-width: none;
-  height: auto;
+  height: calc(100% + var(--ancho) * 0.09);
 }
 
-.loma:nth-child(even) > img {
+.loma:nth-child(even) .loma__silueta {
   right: 0;
   left: auto;
 }
 
 .loma p {
   max-width: 12em;
-  font: 800 clamp(min(1.75rem, 8vw), 3.3vw, 3.25rem)/1.05 var(--titulo);
+  font: 800 min(11.7vw, clamp(1.75rem, 1rem + 2.2vw, 3.25rem))/1.05 var(--titulo);
   letter-spacing: -0.012em;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -473,7 +472,7 @@ h1 {
 }
 
 .loma:first-child p {
-  font-size: clamp(min(2.5rem, 11vw), 6vw, 5.75rem);
+  font-size: min(20vw, clamp(2.4rem, 1.5rem + 4.3vw, 5.75rem));
 }
 
 .loma:nth-child(2) {
@@ -1124,12 +1123,6 @@ h1 {
       --hundir: 3svh;
     }
 
-    .loma:not(:last-child) {
-      animation: alzar linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 55%;
-    }
-
     .palma {
       animation-name: mecer, despuntar;
       animation-timing-function: ease-in-out, var(--salida);
@@ -1221,12 +1214,6 @@ h1 {
 @keyframes despuntar {
   from {
     translate: 0 85%;
-  }
-}
-
-@keyframes alzar {
-  from {
-    transform: translateY(calc(var(--ancho) * 0.024));
   }
 }
 
