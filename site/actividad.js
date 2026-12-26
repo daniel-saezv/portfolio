@@ -1,6 +1,8 @@
 const USUARIO = "daniel-saezv";
 const API = "https://api.github.com";
 const REPOSITORIOS = 3;
+const CANDIDATOS = 6;
+const TIPO_DE_COMMIT = /^(build|chore|ci|docs|feat|fix|perf|refactor|style|test)(\([^)]*\))?!?:\s*/i;
 const UNIDADES = [
   ["year", 31_536_000],
   ["month", 2_592_000],
@@ -25,10 +27,10 @@ const pedir = async (ruta) => {
 };
 
 const titular = (mensaje) => {
-  const lineas = mensaje.split("\n").filter(Boolean);
-  const titulo = lineas[0].startsWith("Merge pull request") ? lineas[1] : lineas[0];
+  const lineas = mensaje.split(/\r?\n/).filter(Boolean);
+  const titulo = lineas[0]?.startsWith("Merge pull request") ? lineas[1] : lineas[0];
   if (!titulo || titulo.startsWith("Merge ")) return null;
-  const limpio = titulo.replace(/^\w+(\([^)]*\))?!?:\s*/, "").replace(/\s*\(#\d+\)$/, "");
+  const limpio = titulo.replace(TIPO_DE_COMMIT, "").replace(/\s*\(#\d+\)$/, "");
   return limpio.charAt(0).toUpperCase() + limpio.slice(1);
 };
 
@@ -45,10 +47,10 @@ const ultimoTrabajo = async ({ full_name, name, language, description, pushed_at
 };
 
 const cargar = async () => {
-  const repositorios = await pedir(`/users/${USUARIO}/repos?sort=pushed&per_page=30`);
-  const propios = repositorios.filter(({ fork }) => !fork).slice(0, REPOSITORIOS);
+  const repositorios = await pedir(`/users/${USUARIO}/repos?sort=pushed&per_page=100`);
+  const propios = repositorios.filter(({ fork }) => !fork).slice(0, CANDIDATOS);
   const trabajos = await Promise.all(propios.map(ultimoTrabajo));
-  return trabajos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+  return trabajos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).slice(0, REPOSITORIOS);
 };
 
 export function mostrarActividad(lista, plantilla, aviso) {
@@ -70,7 +72,7 @@ export function mostrarActividad(lista, plantilla, aviso) {
       if (!trabajos.length) throw new Error("Sin repositorios públicos");
       lista.replaceChildren(...trabajos.map(crearFruto));
     } catch {
-      lista.hidden = true;
+      lista.ariaHidden = "true";
       aviso.hidden = false;
     }
     lista.removeAttribute("aria-busy");

@@ -171,6 +171,7 @@ main:focus {
 
 .barra__lista {
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(0.25rem, 2vw, 1.25rem);
   margin-inline-end: -0.75rem;
 }
@@ -393,6 +394,7 @@ h1 {
 
 .habilidades__cabecera {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem clamp(2rem, 6vw, 6rem);
 }
 
@@ -421,6 +423,7 @@ h1 {
 
 .piedras {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   margin-top: clamp(3.5rem, 7vw, 6rem);
 }
@@ -433,7 +436,9 @@ h1 {
   display: grid;
   align-content: center;
   justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem;
+  overflow-wrap: anywhere;
   width: min(100%, 17rem);
   min-height: 9rem;
   padding: 1.5rem 2rem;
@@ -518,16 +523,13 @@ h1 {
   margin-top: 2rem;
 }
 
-.rama:has([hidden]) {
-  display: none;
-}
-
 .rama__tallo {
   display: none;
 }
 
 .rama__frutos {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .fruto {
@@ -560,6 +562,8 @@ h1 {
 }
 
 .fruto a {
+  scroll-margin-block: 6rem;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transform-origin: 50% 0;
   transition:
@@ -635,7 +639,11 @@ h1 {
 }
 
 #actividad-aviso {
-  margin-top: 2.5rem;
+  position: absolute;
+  top: 6rem;
+  left: 1.75rem;
+  max-width: 14rem;
+  font-weight: 600;
 }
 
 .proyectos .hoja {
@@ -647,6 +655,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  max-width: 100%;
   min-height: 3.5rem;
   margin-top: 2rem;
   padding: 0.75rem 1.75rem;
@@ -813,7 +822,7 @@ h1 {
 
 @media (min-width: 48rem) {
   .habilidades__cabecera {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: end;
   }
 
@@ -822,7 +831,7 @@ h1 {
   }
 
   .piedras {
-    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
     align-items: center;
     gap: clamp(1rem, 2.6vw, 2.25rem);
   }
@@ -879,7 +888,7 @@ h1 {
   }
 
   .rama__frutos {
-    grid-template-columns: 1.25fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
     gap: clamp(1.25rem, 2.6vw, 2.25rem);
   }
 
@@ -966,7 +975,6 @@ h1 {
   }
 
   .barra__lista {
-    flex-wrap: wrap;
     justify-content: space-between;
     gap: 0;
     width: 100%;

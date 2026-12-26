@@ -9,9 +9,10 @@ const hace = (horas) => new Date(Date.now() - horas * 3_600_000).toISOString();
 const REPOSITORIOS = [
   { name: "copia", fork: true, pushed_at: hace(1) },
   { name: "antiguo", language: "Go", pushed_at: hace(2), mensajes: [[50, "fix(ci): arreglar algo (#7)"]] },
-  { name: "reciente", language: "C#", pushed_at: hace(3), mensajes: [[2, "Merge branch 'main'"], [3, "Merge pull request #1 from a/b\n\n<img src=x onerror=alert(1)>"]] },
+  { name: "reciente", language: "C#", pushed_at: hace(3), mensajes: [[2, "Merge branch 'main'"], [3, "Merge pull request #1 from a/b\r\n\r\n<img src=x onerror=alert(1)>"]] },
   { name: "vacio", language: null, description: "Sin commits", pushed_at: hace(400), mensajes: [] },
-  { name: "sobrante", language: "Go", pushed_at: hace(500), mensajes: [[500, "no se ve"]] },
+  { name: "de-bots", language: "Go", pushed_at: hace(1), mensajes: [[900, "no se ve"]] },
+  { name: "raro", language: "Go", pushed_at: hace(500), mensajes: [[1, ""], [450, "no se ve"]] },
 ];
 
 const cors = { "access-control-allow-origin": "*" };
@@ -217,7 +218,7 @@ test("si GitHub falla, Proyectos lo dice y conserva el enlace", async ({ page })
   await page.goto("/");
   await enlaceDe(page, "proyectos").click();
   await expect(page.getByText("GitHub no responde ahora mismo.")).toBeVisible();
-  await expect(page.locator(".rama")).toBeHidden();
+  await expect(page.locator(".fruto a")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Todos los repositorios" })).toBeVisible();
   await esperarPosado(page, "proyectos");
 });
@@ -242,7 +243,15 @@ test("la página cabe con el tamaño de letra ampliado", async ({ page }) => {
     document.documentElement.style.fontSize = "24px";
   });
   for (const id of SECCIONES) await expect(enlaceDe(page, id)).toBeInViewport({ ratio: 1 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await enlaceDe(page, "proyectos").click();
+  await expect(page.locator(".fruto a")).toHaveCount(3);
+  for (const [width, letra] of [[360, 24], [768, 24], [320, 32], [768, 32], [1024, 32]]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate((tamano) => {
+      document.documentElement.style.fontSize = `${tamano}px`;
+    }, letra);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
 });
 
 test("en pantallas altas la última sección también se activa", async ({ page }) => {
