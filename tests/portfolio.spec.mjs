@@ -96,7 +96,7 @@ test("el contenido cabe a cualquier ancho", async ({ page }) => {
   for (const width of [320, 390, 640, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     const desbordados = await page.evaluate(() =>
-      [...document.querySelectorAll("h1, h2, h3, h4, h5, p, .barra a, .hoja, .fruto a, .piedra > span")]
+      [...document.querySelectorAll("h1, h2, h3, h4, h5, p, .barra a, .hoja, .fruto a, .loma p, .loma span")]
         .filter((el) => {
           const caja = el.getBoundingClientRect();
           return caja.left < 0 || caja.right > innerWidth || el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== "inline";
@@ -105,6 +105,39 @@ test("el contenido cabe a cualquier ancho", async ({ page }) => {
     );
     expect(desbordados, `a ${width} px`).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("ninguna habilidad queda tapada ni cortada al desplazarse", async ({ page }) => {
+  for (const [width, height, letra] of [[320, 640, "100%"], [390, 844, "200%"], [768, 1024, "100%"], [1440, 900, "100%"], [2200, 1200, "100%"]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate((letra) => (document.documentElement.style.fontSize = letra), letra);
+    const tapadas = await page.evaluate(async () => {
+      const seccion = document.querySelector("#habilidades");
+      const barra = document.querySelector(".barra").offsetHeight;
+      const encontradas = new Set();
+      const inicio = seccion.offsetTop - innerHeight;
+      for (let y = inicio; y < seccion.offsetTop + seccion.offsetHeight; y += 60) {
+        scrollTo({ top: y, behavior: "instant" });
+        await new Promise((listo) => requestAnimationFrame(() => requestAnimationFrame(listo)));
+        for (const texto of document.querySelectorAll(".loma p, .loma__etiqueta")) {
+          const rango = document.createRange();
+          rango.selectNodeContents(texto);
+          for (const { left, right, top, bottom } of rango.getClientRects()) {
+            for (const px of [left + 2, (left + right) / 2, right - 2]) {
+              for (const py of [top + 4, bottom - 4]) {
+                if (py < barra || py > innerHeight - 1) continue;
+                const visible = document.elementsFromPoint(px, py).find((el) => !el.closest("#brote"))?.closest(".loma");
+                if (visible !== texto.closest(".loma")) encontradas.add(texto.textContent);
+              }
+            }
+          }
+        }
+      }
+      return [...encontradas];
+    });
+    expect(tapadas, `a ${width} px con letra al ${letra}`).toEqual([]);
   }
 });
 
@@ -251,6 +284,12 @@ test("la página cabe con el tamaño de letra ampliado", async ({ page }) => {
       document.documentElement.style.fontSize = `${tamano}px`;
     }, letra);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const cortados = await page.evaluate(() =>
+      [...document.querySelectorAll("#habilidades p")]
+        .filter((el) => el.scrollWidth > el.clientWidth)
+        .map((el) => el.textContent.trim()),
+    );
+    expect(cortados, `a ${width} px`).toEqual([]);
   }
 });
 
