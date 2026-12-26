@@ -64,6 +64,7 @@ export function crearBrote(elemento, percha) {
     let aterrizado = false;
 
     const avanzar = (ahora) => {
+      if (sinMovimiento.matches) return posar();
       inicio ??= ahora + (enVuelo ? 0 : ANTICIPACION);
       if (scrollY !== ultimoScroll) {
         ultimoScroll = scrollY;
@@ -97,6 +98,7 @@ export function crearBrote(elemento, percha) {
   };
 
   const mirar = ({ clientX, clientY }) => {
+    if (sinMovimiento.matches) return;
     const caja = elemento.getBoundingClientRect();
     const dx = clientX - caja.left - caja.width / 2;
     const dy = clientY - caja.top - caja.height / 2;
@@ -107,7 +109,7 @@ export function crearBrote(elemento, percha) {
   elemento.hidden = false;
   posar();
   elemento.addEventListener("click", () => saltar());
-  if (matchMedia("(hover: hover)").matches && !sinMovimiento.matches) {
+  if (matchMedia("(hover: hover)").matches) {
     addEventListener("pointermove", mirar, { passive: true });
   }
   new ResizeObserver(() => fotograma || posar()).observe(document.body);

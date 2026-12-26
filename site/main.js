@@ -39,7 +39,8 @@ const observador = new IntersectionObserver(
 );
 
 for (const [id, enlace] of enlaces) {
-  enlace.addEventListener("click", () => {
+  enlace.addEventListener("click", (evento) => {
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
     const seccion = document.getElementById(id);
     const maximo = document.documentElement.scrollHeight - innerHeight;
     destino = seccion === seccionEnPantalla() ? null : seccion;
@@ -49,12 +50,15 @@ for (const [id, enlace] of enlaces) {
 
 const soltarDestino = () => {
   destino = null;
-  brote.soltar();
   activar(seccionEnPantalla());
 };
 for (const evento of ["wheel", "touchmove", "keydown"]) {
-  addEventListener(evento, soltarDestino, { passive: true });
+  addEventListener(evento, () => {
+    brote.soltar();
+    soltarDestino();
+  }, { passive: true });
 }
+addEventListener("scrollend", soltarDestino);
 
 marcar(activa);
 for (const seccion of secciones) observador.observe(seccion);

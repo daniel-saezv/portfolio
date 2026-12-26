@@ -82,7 +82,7 @@ h3 {
 
 h2 {
   width: fit-content;
-  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-size: clamp(min(2.75rem, 12vw), 7vw, 5rem);
 }
 
 p {
@@ -160,7 +160,7 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   width: min(100%, 76rem);
-  height: var(--barra);
+  min-height: var(--barra);
   margin-inline: auto;
   padding-inline: var(--margen);
 }
@@ -369,7 +369,7 @@ main:focus {
 
 h1 {
   width: fit-content;
-  font-size: clamp(3rem, 15.5vw, 9.5rem);
+  font-size: min(15.5vw, 9.5rem);
   letter-spacing: -0.035em;
 }
 
@@ -646,6 +646,7 @@ h1 {
 }
 
 .enlaces {
+  min-height: 60svh;
   padding-block: var(--aire) clamp(5rem, 10vw, 9rem);
   background: linear-gradient(var(--selva-900), #0f3a2f);
 }
@@ -658,6 +659,7 @@ h1 {
 
 .enlaces__lista {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
@@ -668,7 +670,7 @@ h1 {
   margin: 0;
   padding: 1.5rem clamp(1.75rem, 4vw, 3.5rem);
   border-radius: 0.5rem clamp(4rem, 9vw, 8rem);
-  font: 600 clamp(2rem, 4.5vw, 3.5rem)/1 var(--titulo);
+  font: 600 clamp(min(2rem, 9vw), 4.5vw, 3.5rem)/1 var(--titulo);
   letter-spacing: -0.02em;
 }
 
@@ -821,6 +823,9 @@ h1 {
     align-items: start;
   }
 
+}
+
+@media (min-width: 60rem) and (min-height: 44rem) {
   .proyecto__info {
     position: sticky;
     top: calc(var(--barra) + 3rem);
@@ -880,6 +885,7 @@ h1 {
   }
 
   .barra__lista {
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 0;
     width: 100%;

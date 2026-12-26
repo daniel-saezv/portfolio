@@ -155,6 +155,52 @@ test("interrumpir la navegación deja a Brote en la sección visible", async ({ 
   await esperarPosado(page, "sobre-mi");
 });
 
+test("abrir una sección en otra pestaña no altera la actual", async ({ page, context }) => {
+  await page.goto("/");
+  const nueva = context.waitForEvent("page");
+  await enlaceDe(page, "enlaces").click({ modifiers: ["ControlOrMeta"] });
+  await nueva;
+  await esperarPosado(page, "sobre-mi");
+});
+
+test("el foco siempre queda a la vista en ventanas bajas", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1024, height: 360 });
+  await page.goto("/");
+  await enlaceDe(page, "proyectos").press("Enter");
+  await expect(page).toHaveURL(/#proyectos$/);
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".proyecto .hoja")).toBeFocused();
+  await expect(page.locator(".proyecto .hoja")).toBeInViewport({ ratio: 1 });
+});
+
+test("la página cabe con el tamaño de letra ampliado", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "24px";
+  });
+  for (const id of SECCIONES) await expect(enlaceDe(page, id)).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
+test("en pantallas altas la última sección también se activa", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1366 });
+  await page.goto("/#enlaces");
+  await esperarPosado(page, "enlaces");
+  await page.keyboard.press("Shift");
+  await esperarPosado(page, "enlaces");
+});
+
+test("volver atrás a mitad de la navegación restaura la sección", async ({ page }) => {
+  await page.goto("/");
+  await enlaceDe(page, "enlaces").click();
+  await page.waitForTimeout(150);
+  await page.evaluate(() => history.back());
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await esperarPosado(page, "sobre-mi");
+});
+
 test("Brote se recoloca al cambiar el tamaño de la ventana", async ({ page }) => {
   await page.goto("/");
   await enlaceDe(page, "proyectos").click();
@@ -169,6 +215,14 @@ test("con movimiento reducido nada se anima y la navegación funciona", async ({
   await enlaceDe(page, "proyectos").click();
   await esperarPosado(page, "proyectos");
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test("activar el movimiento reducido detiene un salto en curso", async ({ page }) => {
+  await page.goto("/");
+  await enlaceDe(page, "enlaces").click();
+  await expect(page.locator("#brote")).toHaveClass(/brote--salto/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("#brote")).not.toHaveClass(/brote--salto/, { timeout: 200 });
 });
 
 test("los enlaces externos abren en otra pestaña, avisan y no filtran la ventana", async ({ page }) => {
