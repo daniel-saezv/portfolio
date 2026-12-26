@@ -24,10 +24,7 @@ jobs:
           node-version: "26.15.1"
 
       - name: Restore skills from lock
-        run: >
-          npx skills@1.12.2 experimental_install
-          --frozen-lockfile --force -y
-          -a cursor -a github-copilot -a codex -a gemini-cli -a claude-code
+        run: npx --yes skills@1.12.2 install --frozen-lockfile --force
 
       - name: Working tree matches committed skills
         run: git diff --exit-code

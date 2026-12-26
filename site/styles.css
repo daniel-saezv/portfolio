@@ -212,10 +212,11 @@ main:focus {
 }
 
 .valle {
+  --horizonte: max(48svh, 21rem);
   position: relative;
   min-height: max(100svh, 44rem);
   overflow: clip;
-  background: linear-gradient(#0b2a22, #0f3a2d 38%, #2f6142 58%, #b79a50 73%, #f0cd77 82%);
+  background: var(--selva-950);
 }
 
 .paisaje,
@@ -231,13 +232,24 @@ main:focus {
 .paisaje::after {
   content: "";
   position: absolute;
-  inset: 0 0 15%;
-  background: linear-gradient(100deg, rgb(9 36 29 / 0.82) 12%, rgb(9 36 29 / 0) 56%);
+  inset: 0 0 var(--horizonte);
+  background: linear-gradient(var(--selva-950) calc(100% - 3rem), rgb(11 42 34 / 0));
+}
+
+.horizonte,
+.horizonte > * {
+  position: absolute;
+}
+
+.horizonte {
+  inset: auto 0 0;
+  height: var(--horizonte);
+  background: linear-gradient(var(--selva-950), #2f6142 25%, #b79a50 52%, #f0cd77 66%);
 }
 
 .sol {
-  top: 50%;
-  left: 63.5%;
+  top: 14%;
+  left: 60%;
   width: clamp(5rem, 10vw, 9rem);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -257,27 +269,27 @@ main:focus {
   left: 0;
   width: 100%;
   object-fit: cover;
+  object-position: top;
 }
 
 .capa--lejana {
-  bottom: 8%;
-  height: 48%;
+  bottom: 14%;
+  height: 72%;
 }
 
 .capa--media {
-  bottom: 4%;
-  height: 44%;
+  bottom: 8%;
+  height: 64%;
 }
 
 .capa--selva {
-  bottom: 9%;
-  height: 34%;
-  object-position: bottom;
+  bottom: 17%;
+  height: 46%;
 }
 
 .laguna {
   inset: auto 0 0;
-  height: 15%;
+  height: 26%;
   background: linear-gradient(#7fae7c, #1f7f74 22%, var(--laguna-800));
 }
 
@@ -303,6 +315,11 @@ main:focus {
   height: auto;
   transform-origin: 1.4% 58.3%;
   translate: -1.4% -58.3%;
+}
+
+.fronda--sombra,
+.fronda--luz {
+  z-index: 1;
 }
 
 .fronda--sombra {
@@ -345,8 +362,9 @@ main:focus {
 .polen i:nth-child(6) { top: 58%; left: 91%; }
 
 .valle__texto {
+  z-index: 1;
   padding-top: calc(var(--barra) + var(--brote) + clamp(2rem, 7svh, 5rem));
-  padding-bottom: 45svh;
+  padding-bottom: calc(var(--horizonte) + 3rem);
 }
 
 h1 {
@@ -356,7 +374,7 @@ h1 {
 }
 
 .valle__texto p {
-  max-width: 34rem;
+  max-width: 31rem;
   margin-top: 1rem;
 }
 
@@ -809,6 +827,49 @@ h1 {
   }
 }
 
+@media (min-width: 75rem) {
+  .valle {
+    --horizonte: 100%;
+  }
+
+  .valle__texto {
+    padding-bottom: 38svh;
+  }
+
+  .paisaje::after {
+    inset: 0 0 15%;
+    background: linear-gradient(100deg, rgb(9 36 29 / 0.88) 28%, rgb(9 36 29 / 0) 60%);
+  }
+
+  .horizonte {
+    background: linear-gradient(var(--selva-950), #0f3a2d 38%, #2f6142 58%, #b79a50 73%, #f0cd77 82%);
+  }
+
+  .sol {
+    top: 50%;
+    left: 63.5%;
+  }
+
+  .capa--lejana {
+    bottom: 8%;
+    height: 48%;
+  }
+
+  .capa--media {
+    bottom: 4%;
+    height: 44%;
+  }
+
+  .capa--selva {
+    bottom: 9%;
+    height: 34%;
+  }
+
+  .laguna {
+    height: 15%;
+  }
+}
+
 @media (max-width: 39.99rem) {
   .barra__nombre {
     display: none;
@@ -832,27 +893,6 @@ h1 {
 
   .barra a::after {
     inset-inline: clamp(0.35rem, 2.4vw, 0.75rem);
-  }
-
-  .paisaje::after {
-    background: linear-gradient(rgb(9 36 29 / 0.75) 45%, rgb(9 36 29 / 0) 62%);
-  }
-
-  .sol {
-    top: 59%;
-    left: 60%;
-  }
-
-  .capa--lejana {
-    height: 38%;
-  }
-
-  .capa--media {
-    height: 32%;
-  }
-
-  .capa--selva {
-    height: 24%;
   }
 
   .fronda--luz {

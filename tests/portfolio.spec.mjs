@@ -74,6 +74,22 @@ test("el contenido cabe a cualquier ancho", async ({ page }) => {
   }
 });
 
+test("el sol nunca queda detrás del texto", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1024, 768], [1200, 700], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    const tapados = await page.evaluate(() => {
+      const sol = document.querySelector(".sol").getBoundingClientRect();
+      return [...document.querySelectorAll(".valle__texto > *")].filter((el) => {
+        const texto = el.getBoundingClientRect();
+        return texto.right > sol.left && texto.left < sol.right && texto.bottom > sol.top && texto.top < sol.bottom;
+      }).length;
+    });
+    expect(tapados, `a ${width}x${height}`).toBe(0);
+  }
+});
+
 test("la barra lleva a cada sección y Brote se posa en su título", async ({ page }) => {
   await page.goto("/");
   await esperarPosado(page, "sobre-mi");
