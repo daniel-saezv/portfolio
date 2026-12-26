@@ -269,6 +269,54 @@ async function captureReferenceScreenshot(
   return shot;
 }
 
+const URL_PUBLICADA = "https://daniel-saezv.github.io/portfolio/";
+
+async function assertDatosParaCompartir(browser, baseUrl) {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  const head = await page.evaluate(() => {
+    const meta = (selector) =>
+      [...document.head.querySelectorAll(selector)].map((el) =>
+        el.getAttribute("content")
+      );
+    return {
+      title: document.title,
+      description: meta('meta[name="description"]'),
+      ogType: meta('meta[property="og:type"]'),
+      ogUrl: meta('meta[property="og:url"]'),
+      ogTitle: meta('meta[property="og:title"]'),
+      ogDescription: meta('meta[property="og:description"]'),
+      twitterCard: meta('meta[name="twitter:card"]'),
+      twitterTitle: meta('meta[name="twitter:title"]'),
+      twitterDescription: meta('meta[name="twitter:description"]'),
+      imagenes: meta(
+        'meta[property^="og:image"], meta[name^="twitter:image"]'
+      ),
+    };
+  });
+  await page.close();
+  const [description] = head.description;
+  const esperado = {
+    ogType: ["website"],
+    ogUrl: [URL_PUBLICADA],
+    ogTitle: [head.title],
+    ogDescription: [description],
+    twitterCard: ["summary"],
+    twitterTitle: [head.title],
+    twitterDescription: [description],
+    imagenes: [],
+  };
+  const fallos = Object.entries(esperado).filter(
+    ([clave, valor]) => JSON.stringify(head[clave]) !== JSON.stringify(valor)
+  );
+  if (!head.title || !description || fallos.length) {
+    throw new Error(
+      `Datos para compartir incorrectos: ${JSON.stringify({ head, fallos })}`
+    );
+  }
+  return head;
+}
+
 async function assertProjects(browser, baseUrl) {
   const markupPage = await browser.newPage();
   await markupPage.emulateMedia({ reducedMotion: "reduce" });
@@ -983,6 +1031,10 @@ async function main() {
     await runNavInteraction(browser, baseUrl, 375);
     console.log("OK viewport interactivo 375px");
 
+    const compartir = await assertDatosParaCompartir(browser, baseUrl);
+    console.log(
+      `OK datos para compartir: ${compartir.ogUrl} · ${compartir.ogTitle} · ${compartir.ogDescription}`
+    );
     await assertProjects(browser, baseUrl);
     console.log("OK contenido, estructura y estados sin JS");
     await assertProjectMotion(browser, baseUrl);
