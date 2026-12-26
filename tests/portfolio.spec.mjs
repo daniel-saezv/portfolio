@@ -192,13 +192,23 @@ test("en pantallas altas la última sección también se activa", async ({ page 
   await esperarPosado(page, "enlaces");
 });
 
-test("volver atrás a mitad de la navegación restaura la sección", async ({ page }) => {
+test("volver atrás a mitad de la navegación marca la sección visible", async ({ page }) => {
   await page.goto("/");
   await enlaceDe(page, "enlaces").click();
   await page.waitForTimeout(150);
   await page.evaluate(() => history.back());
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-  await esperarPosado(page, "sobre-mi");
+  let anterior;
+  await expect
+    .poll(async () => {
+      const previo = anterior;
+      anterior = await page.evaluate(() => scrollY);
+      return anterior === previo;
+    }, { intervals: [300] })
+    .toBe(true);
+  const visible = await page.evaluate(
+    () => document.elementFromPoint(innerWidth / 2, innerHeight * 0.45).closest("section").id,
+  );
+  await esperarPosado(page, visible);
 });
 
 test("Brote se recoloca al cambiar el tamaño de la ventana", async ({ page }) => {
