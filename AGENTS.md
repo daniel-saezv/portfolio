@@ -65,11 +65,10 @@ Página estática de portfolio (HTML, CSS y JS vanilla) desplegada en GitHub Pag
 
 ### Stack y estructura
 
-- **Sitio publicado:** `site/`, sin build ni dependencias en runtime. `main.js` decide la sección activa, `brote.js` mueve la mascota y `styles.css` lleva el resto de animaciones.
-- **CSP:** `site/index.html` prohíbe scripts y estilos en línea y recursos de terceros. No uses atributos `style`.
+- **Sitio publicado:** `site/`, sin build ni dependencias en runtime. `main.js` decide la sección activa, `brote.js` mueve la mascota, `actividad.js` pinta en Proyectos lo último de los repositorios públicos y `styles.css` lleva el resto de animaciones.
+- **CSP:** `site/index.html` prohíbe scripts y estilos en línea y recursos de terceros, salvo las lecturas a `api.github.com`. Las pruebas simulan esa API. No uses atributos `style`.
 - **CI:** `.github/workflows/deploy.yml` publica `site/` tal cual.
 - **Pruebas:** `tests/portfolio.spec.mjs` (Playwright y axe) en escritorio y móvil.
-- **`design/`:** especificación y capturas de la versión 1. No describen el sitio actual.
 
 ### Comandos verificados
 

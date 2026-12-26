@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,10 +32,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b2a22" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fuentes/nunito.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fuentes/sansita.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <link rel="modulepreload" href="brote.js" />
+    <link rel="modulepreload" href="actividad.js" />
     <script type="module" src="main.js"></script>
   </head>
   <body>
@@ -118,67 +119,41 @@
 
       <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
         <div class="contenedor">
-          <h2 id="t-proyectos" data-percha>Proyectos</h2>
-          <article class="proyecto" aria-labelledby="t-proyecto-plantilla">
-            <div class="proyecto__info">
-              <h3 id="t-proyecto-plantilla">ai-agents-template</h3>
-              <p class="proyecto__tipo">Plantilla de GitHub</p>
-              <p>
-                Una plantilla reutilizable para trabajar con agentes en la nube en Cursor y GitHub
-                Copilot.
-              </p>
-              <p>
-                Da a los agentes las instrucciones y las herramientas para configurar por su cuenta
-                el entorno de desarrollo de un proyecto desde cero.
-              </p>
-              <a
-                class="hoja"
-                href="https://github.com/daniel-saezv/ai-agents-template"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Ver en GitHub<span class="solo-lectores">: ai-agents-template (se abre en una pestaña nueva)</span></span>
-                <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          <div class="proyectos__cabecera">
+            <h2 id="t-proyectos" data-percha>Proyectos</h2>
+            <p>Lo último en mis repositorios públicos.</p>
+          </div>
+          <div class="rama">
+            <svg class="rama__tallo" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 34C150 4 250 4 400 30S650 58 800 30 1050 6 1200 26" />
+            </svg>
+            <ol class="rama__frutos" id="actividad" role="list" aria-busy="true" aria-label="Trabajo reciente en GitHub">
+              <li class="fruto fruto--espera"></li>
+              <li class="fruto fruto--espera"></li>
+              <li class="fruto fruto--espera"></li>
+            </ol>
+            <p id="actividad-aviso" role="status" hidden>GitHub no responde ahora mismo.</p>
+          </div>
+          <a
+            class="hoja"
+            href="https://github.com/daniel-saezv?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Todos los repositorios<span class="solo-lectores"> (se abre en una pestaña nueva)</span></span>
+            <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </a>
+          <template id="fruto">
+            <li class="fruto">
+              <a target="_blank" rel="noopener noreferrer">
+                <time></time>
+                <h3></h3>
+                <p class="fruto__resumen"></p>
+                <span class="fruto__lenguaje"></span>
+                <span class="solo-lectores">(se abre en una pestaña nueva)</span>
               </a>
-            </div>
-            <div class="proceso">
-              <h4 id="t-esquema">Cómo funciona</h4>
-              <ol class="tallo" role="list" aria-labelledby="t-esquema">
-                <li class="brotadura">
-                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C38 30 38 70 20 100" /></svg>
-                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C17 8 18 14 12 20 6 14 7 8 12 4ZM12 9V17" /></svg>
-                  <h5>Plantilla</h5>
-                  <p>Creas tu repositorio a partir de la plantilla.</p>
-                </li>
-                <li class="brotadura">
-                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C2 30 2 70 20 100" /></svg>
-                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5H14.5L18.5 7.5V20.5H6ZM9 11H15.5M9 14H15.5M9 17H13" /></svg>
-                  <h5>Reglas comunes</h5>
-                  <p>Un único archivo de reglas para los agentes.</p>
-                </li>
-                <li class="brotadura">
-                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C38 30 38 70 20 100" /></svg>
-                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="15.5" rx="4.5" ry="3.5" /><ellipse cx="17" cy="16" rx="3.8" ry="3" /><ellipse cx="12.5" cy="8.5" rx="3.8" ry="3" /></svg>
-                  <h5>Skills</h5>
-                  <p>Instrucciones reutilizables para las tareas habituales.</p>
-                </li>
-                <li class="brotadura">
-                  <svg class="tallo__tramo" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C2 30 2 70 20 100" /></svg>
-                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 13C8 13 5 10 5 6 9 6 12 9 12 13ZM12 11C15 11 19 9 19 4.5 15 4.5 12 7 12 11Z" /></svg>
-                  <h5>Configuración autónoma</h5>
-                  <p>Un agente explora el proyecto y prepara su entorno desde cero.</p>
-                </li>
-                <li class="brotadura brotadura--flor">
-                  <svg class="tallo__nodo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5 10.5 16.5 17.5 8.5" /></svg>
-                  <h5>Entorno listo</h5>
-                  <p>
-                    Cursor y GitHub Copilot arrancan con el entorno preparado, y CI revisa las
-                    skills en cada pull request.
-                  </p>
-                </li>
-              </ol>
-            </div>
-          </article>
+            </li>
+          </template>
         </div>
       </section>
 
