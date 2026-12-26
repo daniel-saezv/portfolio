@@ -1,3 +1,4 @@
+import { mostrarActividad } from "./actividad.js";
 import { crearBrote } from "./brote.js";
 
 const enlaces = new Map(
@@ -63,3 +64,8 @@ addEventListener("scrollend", soltarDestino);
 marcar(activa);
 for (const seccion of secciones) observador.observe(seccion);
 document.getElementById("anio").textContent = new Date().getFullYear();
+mostrarActividad(
+  document.getElementById("actividad"),
+  document.getElementById("fruto"),
+  document.getElementById("actividad-aviso"),
+);

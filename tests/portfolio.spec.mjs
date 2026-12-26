@@ -1,25 +1,54 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+const AIRE_SOBRE_MAYUSCULA = 0.26;
 const SECCIONES = ["sobre-mi", "habilidades", "proyectos", "enlaces"];
+
+const hace = (horas) => new Date(Date.now() - horas * 3_600_000).toISOString();
+
+const REPOSITORIOS = [
+  { name: "copia", fork: true, pushed_at: hace(1) },
+  { name: "antiguo", language: "Go", pushed_at: hace(2), mensajes: [[50, "fix(ci): arreglar algo (#7)"]] },
+  { name: "reciente", language: "C#", pushed_at: hace(3), mensajes: [[2, "Merge branch 'main'"], [3, "Merge pull request #1 from a/b\n\n<img src=x onerror=alert(1)>"]] },
+  { name: "vacio", language: null, description: "Sin commits", pushed_at: hace(400), mensajes: [] },
+  { name: "sobrante", language: "Go", pushed_at: hace(500), mensajes: [[500, "no se ve"]] },
+];
+
+const cors = { "access-control-allow-origin": "*" };
+
+test.beforeEach(({ context }) =>
+  context.route("https://api.github.com/**", (ruta) => {
+    const partes = new URL(ruta.request().url()).pathname.split("/");
+    if (partes[1] === "users") {
+      const json = REPOSITORIOS.map((repo) => ({ ...repo, full_name: `daniel-saezv/${repo.name}` }));
+      return ruta.fulfill({ json, headers: cors });
+    }
+    const { mensajes } = REPOSITORIOS.find(({ name }) => name === partes[3]);
+    if (!mensajes.length) return ruta.fulfill({ status: 409, json: {}, headers: cors });
+    const json = mensajes.map(([horas, message]) => ({ commit: { message, author: { date: hace(horas) } } }));
+    return ruta.fulfill({ json, headers: cors });
+  }),
+);
 
 const enlaceDe = (page, id) => page.locator(`.barra a[href="#${id}"]`);
 
 const distanciaALaPercha = (page, id) =>
-  page.evaluate((seccion) => {
+  page.evaluate(([seccion, aire]) => {
     const brote = document.getElementById("brote").getBoundingClientRect();
-    const titulo = document.querySelector(`#${seccion} [data-percha]`).getBoundingClientRect();
-    return Math.hypot(brote.left - titulo.left, brote.bottom - titulo.top);
-  }, id);
+    const titulo = document.querySelector(`#${seccion} [data-percha]`);
+    const { left, top } = titulo.getBoundingClientRect();
+    const letra = top + parseFloat(getComputedStyle(titulo).fontSize) * aire;
+    return Math.hypot(brote.left - left, brote.bottom - letra);
+  }, [id, AIRE_SOBRE_MAYUSCULA]);
 
 async function esperarPosado(page, id) {
   await expect(enlaceDe(page, id)).toHaveAttribute("aria-current", "true");
   await expect(page.locator(".barra [aria-current]")).toHaveCount(1);
   await expect(page.locator("#brote")).not.toHaveClass(/brote--salto/);
-  await expect.poll(() => distanciaALaPercha(page, id)).toBeLessThan(35);
+  await expect.poll(() => distanciaALaPercha(page, id)).toBeLessThan(12);
 }
 
-test("carga sin errores, sin peticiones a terceros y con poco peso", async ({ page, baseURL }) => {
+test("carga sin errores, sin más terceros que la API de GitHub y con poco peso", async ({ page, baseURL }) => {
   const errores = [];
   const externas = [];
   let bytes = 0;
@@ -31,7 +60,7 @@ test("carga sin errores, sin peticiones a terceros y con poco peso", async ({ pa
   });
   await page.goto("/", { waitUntil: "networkidle" });
   expect(errores).toEqual([]);
-  expect(externas).toEqual([]);
+  expect(externas.filter((url) => !url.startsWith("https://api.github.com/"))).toEqual([]);
   expect(bytes).toBeLessThan(150_000);
 });
 
@@ -53,16 +82,20 @@ test("la política de seguridad bloquea scripts y estilos en línea", async ({ p
 test("cumple las reglas de accesibilidad de axe", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await enlaceDe(page, "proyectos").click();
+  await expect(page.locator(".fruto a")).toHaveCount(3);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
 });
 
 test("el contenido cabe a cualquier ancho", async ({ page }) => {
   await page.goto("/");
+  await enlaceDe(page, "proyectos").click();
+  await expect(page.locator(".fruto a")).toHaveCount(3);
   for (const width of [320, 390, 640, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     const desbordados = await page.evaluate(() =>
-      [...document.querySelectorAll("h1, h2, h3, h4, h5, p, .barra a, .hoja, .piedra > span")]
+      [...document.querySelectorAll("h1, h2, h3, h4, h5, p, .barra a, .hoja, .fruto a, .piedra > span")]
         .filter((el) => {
           const caja = el.getBoundingClientRect();
           return caja.left < 0 || caja.right > innerWidth || el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== "inline";
@@ -163,15 +196,43 @@ test("abrir una sección en otra pestaña no altera la actual", async ({ page, c
   await esperarPosado(page, "sobre-mi");
 });
 
+test("Proyectos resume lo último de los repositorios públicos propios", async ({ page }) => {
+  await page.goto("/");
+  await enlaceDe(page, "proyectos").click();
+  const frutos = page.locator(".fruto a");
+  await expect(frutos).toHaveCount(3);
+  await expect(frutos.locator("h3")).toHaveText(["reciente", "antiguo", "vacio"]);
+  await expect(frutos.locator("time")).toHaveText(["hace 3 horas", "anteayer", "hace 2 semanas"]);
+  await expect(frutos.locator(".fruto__resumen")).toHaveText([
+    "<img src=x onerror=alert(1)>",
+    "Arreglar algo",
+    "Sin commits",
+  ]);
+  await expect(frutos.locator(".fruto__lenguaje")).toHaveText(["C#", "Go", ""]);
+  await expect(frutos.first()).toHaveAttribute("href", "https://github.com/daniel-saezv/reciente");
+});
+
+test("si GitHub falla, Proyectos lo dice y conserva el enlace", async ({ page }) => {
+  await page.route("https://api.github.com/**", (ruta) => ruta.fulfill({ status: 403, json: {}, headers: cors }));
+  await page.goto("/");
+  await enlaceDe(page, "proyectos").click();
+  await expect(page.getByText("GitHub no responde ahora mismo.")).toBeVisible();
+  await expect(page.locator(".rama")).toBeHidden();
+  await expect(page.getByRole("link", { name: "Todos los repositorios" })).toBeVisible();
+  await esperarPosado(page, "proyectos");
+});
+
 test("el foco siempre queda a la vista en ventanas bajas", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1024, height: 360 });
   await page.goto("/");
   await enlaceDe(page, "proyectos").press("Enter");
-  await expect(page).toHaveURL(/#proyectos$/);
-  await page.keyboard.press("Tab");
-  await expect(page.locator(".proyecto .hoja")).toBeFocused();
-  await expect(page.locator(".proyecto .hoja")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".fruto a")).toHaveCount(3);
+  for (const destino of [...(await page.locator(".fruto a").all()), page.locator(".proyectos .hoja")]) {
+    await page.keyboard.press("Tab");
+    await expect(destino).toBeFocused();
+    await expect(destino).toBeInViewport({ ratio: 0.9 });
+  }
 });
 
 test("la página cabe con el tamaño de letra ampliado", async ({ page }) => {
@@ -216,7 +277,7 @@ test("Brote se recoloca al cambiar el tamaño de la ventana", async ({ page }) =
   await enlaceDe(page, "proyectos").click();
   await esperarPosado(page, "proyectos");
   await page.setViewportSize({ width: 600, height: 700 });
-  await expect.poll(() => distanciaALaPercha(page, "proyectos")).toBeLessThan(35);
+  await expect.poll(() => distanciaALaPercha(page, "proyectos")).toBeLessThan(12);
 });
 
 test("con movimiento reducido nada se anima y la navegación funciona", async ({ page }) => {
@@ -237,8 +298,9 @@ test("activar el movimiento reducido detiene un salto en curso", async ({ page }
 
 test("los enlaces externos abren en otra pestaña, avisan y no filtran la ventana", async ({ page }) => {
   await page.goto("/");
+  await enlaceDe(page, "proyectos").click();
   const externos = page.locator('a[href^="https://"]');
-  await expect(externos).toHaveCount(3);
+  await expect(externos).toHaveCount(6);
   for (const enlace of await externos.all()) {
     await expect(enlace).toHaveAttribute("target", "_blank");
     await expect(enlace).toHaveAttribute("rel", "noopener noreferrer");
@@ -255,5 +317,6 @@ test.describe("sin JavaScript", () => {
       await expect(page.getByRole("heading", { name: nombre, exact: true })).toBeVisible();
     }
     await expect(page.locator("#brote")).toBeHidden();
+    await expect(page.locator(".rama")).toBeHidden();
   });
 });

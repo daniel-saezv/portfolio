@@ -1,13 +1,13 @@
 @font-face {
-  font-family: Fraunces;
-  src: url("fuentes/fraunces.woff2") format("woff2");
-  font-weight: 600;
+  font-family: Sansita;
+  src: url("fuentes/sansita.woff2") format("woff2");
+  font-weight: 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Nunito;
-  src: url("fuentes/nunito.woff2") format("woff2");
+  font-family: Figtree;
+  src: url("fuentes/figtree.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -24,8 +24,8 @@
   --sol-400: #f2c14e;
   --bruma-50: #f3f7ef;
   --bruma-200: #cfdccd;
-  --titulo: Fraunces, Georgia, "Times New Roman", serif;
-  --texto: Nunito, system-ui, "Segoe UI", sans-serif;
+  --titulo: Sansita, "Trebuchet MS", sans-serif;
+  --texto: Figtree, system-ui, "Segoe UI", sans-serif;
   --margen: clamp(1.25rem, 5vw, 4rem);
   --aire: clamp(6rem, 14vw, 11rem);
   --barra: 4rem;
@@ -74,9 +74,9 @@ h1,
 h2,
 h3 {
   font-family: var(--titulo);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
@@ -166,7 +166,7 @@ main:focus {
 }
 
 .barra__nombre {
-  font: 600 1.25rem/1 var(--titulo);
+  font: 800 1.25rem/1 var(--titulo);
 }
 
 .barra__lista {
@@ -369,8 +369,8 @@ main:focus {
 
 h1 {
   width: fit-content;
-  font-size: min(15.5vw, 9.5rem);
-  letter-spacing: -0.035em;
+  font-size: min(17vw, 10.5rem);
+  letter-spacing: -0.02em;
 }
 
 .valle__texto p {
@@ -415,7 +415,7 @@ h1 {
 .rasgo__texto {
   max-width: 24em;
   margin-top: 0.75rem;
-  font: 600 clamp(1.5rem, 2.8vw, 2.1rem)/1.25 var(--titulo);
+  font: 800 clamp(1.5rem, 2.8vw, 2.1rem)/1.25 var(--titulo);
   letter-spacing: -0.01em;
 }
 
@@ -478,7 +478,7 @@ h1 {
   width: min(100%, 21rem);
   min-height: 12rem;
   --cara: radial-gradient(ellipse at 38% 12%, #3f8a6e, #226752 48%, #14473a);
-  font: 600 1.75rem/1.1 var(--titulo);
+  font: 800 1.75rem/1.1 var(--titulo);
 }
 
 .piedra__etiqueta {
@@ -505,27 +505,141 @@ h1 {
   background: var(--selva-900);
 }
 
-.proyecto {
-  display: grid;
-  gap: 4rem clamp(3rem, 8vw, 8rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.proyecto__info > p {
-  max-width: 34rem;
+.proyectos__cabecera p {
   margin-top: 1rem;
   color: var(--bruma-200);
+  font-size: 1.375rem;
 }
 
-.proyecto h3 {
-  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+.rama {
+  --colgante: 3rem;
+  --union: 0rem;
+  position: relative;
+  margin-top: 2rem;
+}
+
+.rama:has([hidden]) {
+  display: none;
+}
+
+.rama__tallo {
+  display: none;
+}
+
+.rama__frutos {
+  display: grid;
+}
+
+.fruto {
+  position: relative;
+  padding-top: var(--colgante);
+  transform-origin: 50% 0;
+}
+
+.fruto::before {
+  content: "";
+  position: absolute;
+  top: var(--union);
+  left: 50%;
+  width: 4px;
+  height: calc(var(--colgante) - var(--union) + 2px);
+  border-radius: 4px;
+  background: var(--hoja-500);
+}
+
+.fruto a,
+.fruto--espera::after {
+  --esquina: clamp(3rem, 6vw, 5rem);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 11.5rem;
+  padding: 1.5rem clamp(1.5rem, 2.6vw, 2.25rem);
+  border: 2px solid var(--hoja-500);
+  border-radius: 0.5rem var(--esquina);
+  background: linear-gradient(150deg, #1d5a49, var(--selva-800));
+}
+
+.fruto a {
+  text-decoration: none;
+  transform-origin: 50% 0;
+  transition:
+    border-color 0.25s,
+    transform 0.6s var(--rebote);
+}
+
+.fruto:nth-child(even) a,
+.fruto--espera:nth-child(even)::after {
+  border-radius: var(--esquina) 0.5rem;
+}
+
+.fruto a:hover {
+  border-color: var(--hoja-300);
+  transform: rotate(-1.6deg);
+}
+
+.fruto:nth-child(even) a:hover {
+  transform: rotate(1.6deg);
+}
+
+.fruto--espera::after {
+  content: "";
+  opacity: 0.5;
+}
+
+.fruto time {
+  color: var(--hoja-300);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.fruto time::first-letter {
+  text-transform: uppercase;
+}
+
+.fruto h3 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  font-variant-ligatures: none;
+  letter-spacing: 0.01em;
   overflow-wrap: anywhere;
 }
 
-.proyecto__info > .proyecto__tipo {
-  margin-top: 0.6rem;
-  color: var(--laguna-200);
-  font-weight: 700;
+.fruto__resumen {
+  display: -webkit-box;
+  align-self: start;
+  overflow: hidden;
+  margin-top: 0.75rem;
+  color: var(--bruma-200);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.fruto__lenguaje {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.fruto:first-child:not(.fruto--espera) a {
+  border-color: var(--sol-400);
+  background: linear-gradient(150deg, #ffdf8f, var(--sol-400) 60%);
+  color: var(--selva-950);
+}
+
+.fruto:first-child time,
+.fruto:first-child .fruto__resumen {
+  color: inherit;
+}
+
+#actividad-aviso {
+  margin-top: 2.5rem;
+}
+
+.proyectos .hoja {
+  margin-top: 2.5rem;
 }
 
 .hoja {
@@ -571,80 +685,6 @@ h1 {
   transform: translate(0.2rem, -0.2rem);
 }
 
-.proceso h4 {
-  margin-bottom: 1.75rem;
-  font: 600 1.5rem/1.2 var(--titulo);
-}
-
-.brotadura {
-  position: relative;
-  min-height: 8.5rem;
-  padding: 0.45rem 0 2.5rem 5.25rem;
-}
-
-.brotadura:last-child {
-  min-height: 0;
-  padding-bottom: 0;
-}
-
-.brotadura h5 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.brotadura p {
-  max-width: 28rem;
-  margin-top: 0.25rem;
-  color: var(--bruma-200);
-}
-
-.tallo__tramo {
-  position: absolute;
-  top: 1.75rem;
-  left: 0.5rem;
-  width: 2.5rem;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: var(--hoja-500);
-  stroke-width: 4;
-}
-
-.tallo__tramo path {
-  vector-effect: non-scaling-stroke;
-}
-
-.tallo__nodo {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 3.5rem;
-  padding: 0.85rem;
-  border: 2px solid var(--hoja-500);
-  border-radius: 0.4rem 1.6rem;
-  background: var(--selva-800);
-  fill: rgb(143 214 148 / 0.2);
-  stroke: var(--hoja-300);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.brotadura:nth-child(even) .tallo__nodo {
-  border-radius: 1.6rem 0.4rem;
-}
-
-.brotadura--flor .tallo__nodo {
-  border-color: var(--sol-400);
-  border-radius: 50%;
-  background: var(--sol-400);
-  fill: none;
-  stroke: var(--selva-950);
-  stroke-width: 2.6;
-}
-
 .enlaces {
   min-height: 60svh;
   padding-block: var(--aire) clamp(5rem, 10vw, 9rem);
@@ -670,8 +710,8 @@ h1 {
   margin: 0;
   padding: 1.5rem clamp(1.75rem, 4vw, 3.5rem);
   border-radius: 0.5rem clamp(4rem, 9vw, 8rem);
-  font: 600 clamp(min(2rem, 9vw), 4.5vw, 3.5rem)/1 var(--titulo);
-  letter-spacing: -0.02em;
+  font: 800 clamp(min(2rem, 9vw), 4.5vw, 3.5rem)/1 var(--titulo);
+  letter-spacing: -0.01em;
 }
 
 .hoja--grande .flecha {
@@ -817,18 +857,59 @@ h1 {
   }
 }
 
-@media (min-width: 60rem) {
-  .proyecto {
-    grid-template-columns: 1fr 1.05fr;
-    align-items: start;
+@media (min-width: 48rem) {
+  .rama {
+    padding-top: 1.5rem;
   }
 
-}
+  .rama__tallo {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 50vw);
+    display: block;
+    width: 100vw;
+    height: 4rem;
+    fill: none;
+    stroke: var(--hoja-500);
+    stroke-width: 5;
+  }
 
-@media (min-width: 60rem) and (min-height: 44rem) {
-  .proyecto__info {
-    position: sticky;
-    top: calc(var(--barra) + 3rem);
+  .rama__tallo path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rama__frutos {
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+
+  .fruto a,
+  .fruto--espera::after {
+    min-height: 14rem;
+  }
+
+  .fruto {
+    --union: -0.6rem;
+  }
+
+  .fruto:nth-child(2) {
+    --colgante: 6.5rem;
+    --union: 1.65rem;
+  }
+
+  .fruto:nth-child(3) {
+    --colgante: 4rem;
+  }
+
+  .fruto:not(.fruto--espera)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--union) - 0.45rem);
+    left: calc(50% - 0.45rem);
+    width: 1.15rem;
+    aspect-ratio: 1;
+    border-radius: 0.2rem 0.8rem;
+    background: var(--hoja-300);
   }
 }
 
@@ -903,6 +984,12 @@ h1 {
 
   .fronda--luz {
     top: 6%;
+  }
+}
+
+@media (scripting: none) {
+  .rama {
+    display: none;
   }
 }
 
@@ -1020,16 +1107,16 @@ h1 {
       animation-range: entry 0% entry 90%;
     }
 
-    .tallo__tramo {
+    .rama__tallo {
       animation: crecer linear both;
       animation-timeline: view();
-      animation-range: cover 12% cover 42%;
+      animation-range: entry 0% cover 40%;
     }
 
-    .tallo__nodo {
+    .fruto {
       animation: brotar linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 20%;
+      animation-range: entry 0% entry 75%;
     }
 
     .pie__sierra {
@@ -1115,16 +1202,16 @@ h1 {
 
 @keyframes crecer {
   from {
-    clip-path: inset(0 -1rem 100%);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    clip-path: inset(0 -1rem 0);
+    clip-path: inset(0);
   }
 }
 
 @keyframes brotar {
   from {
-    transform: scale(0.3) rotate(-50deg);
+    transform: scale(0.5) rotate(-6deg);
   }
 }
 

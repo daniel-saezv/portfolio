@@ -2,7 +2,7 @@ const ANTICIPACION = 110;
 const DURACION_BOTE = 380;
 const DISTANCIA_POR_BOTE = 340;
 const REPOSO_SCROLL = 100;
-const HUECO_SOBRE_LETRA = 0.14;
+const HUECO_SOBRE_LETRA = 0.24;
 const PIES = 0.94;
 
 const suavizar = (t) => t * t * (3 - 2 * t);
